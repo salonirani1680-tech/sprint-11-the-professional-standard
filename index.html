@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Professional Standard - Your career growth and professional development platform.">
+  <title>The Professional Standard | Career Growth</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div>
+        <h2>TPS</h2>
+        <small>Professional Standard</small>
+      </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+    <nav>
+      <a href="#dashboard" class="nav-link active" data-page="dashboard">
+        <i class="fa-solid fa-house"></i> Dashboard
+      </a>
+      <a href="#skills" class="nav-link" data-page="skills">
+        <i class="fa-solid fa-bolt"></i> My Skills
+      </a>
+      <a href="#resume" class="nav-link" data-page="resume">
+        <i class="fa-solid fa-file-lines"></i> Resume Builder
+      </a>
+      <a href="#interview" class="nav-link" data-page="interview">
+        <i class="fa-solid fa-comments"></i> Interview Prep
+      </a>
+      <a href="#learning" class="nav-link" data-page="learning">
+        <i class="fa-solid fa-book-open"></i> Learning Hub
+      </a>
+      <a href="#progress" class="nav-link" data-page="progress">
+        <i class="fa-solid fa-chart-line"></i> My Progress
+      </a>
+      <a href="#profile" class="nav-link" data-page="profile">
+        <i class="fa-solid fa-user"></i> My Profile
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h4>Keep Growing!</h4>
+        <p>Small improvements create big professional success.</p>
+      </div>
+      <button class="logout-btn" id="resetBtn">
+        <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="breadcrumb">Pages / <strong id="pageTitle">Dashboard</strong></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" title="Change theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <div class="user-mini">
+          <div class="avatar">U</div>
+          <div>
+            <strong id="topUser">User Name</strong>
+            <small>Career Explorer</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="welcome">
+        <div>
+          <span class="eyebrow">YOUR CAREER JOURNEY STARTS HERE</span>
+          <h1>Welcome back, <span id="welcomeName">Professional</span>! 👋</h1>
+          <p>Build your skills, grow your confidence and achieve your career goals.</p>
+        </div>
+        <button class="primary-btn" data-go="profile">
+          <i class="fa-solid fa-user-pen"></i> Edit Profile
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-bolt"></i></div>
+          <p>Total Skills</p>
+          <h2 id="totalSkills">6</h2>
+          <small>Skills in your profile</small>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-chart-pie"></i></div>
+          <p>Average Skill Level</p>
+          <h2 id="averageSkill">50%</h2>
+          <small>Your skill development</small>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fa-solid fa-book"></i></div>
+          <p>Learning Activities</p>
+          <h2 id="completedLearning">0</h2>
+          <small>Resources completed</small>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-trophy"></i></div>
+          <p>Career Progress</p>
+          <h2 id="careerProgress">0%</h2>
+          <small>Overall development</small>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>My Skills Overview</h3>
+              <p>Track your professional abilities</p>
+            </div>
+            <button class="text-btn" data-go="skills">View All</button>
+          </div>
+          <div id="dashboardSkills"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Career Checklist</h3>
+              <p>Your career development tasks</p>
+            </div>
+          </div>
+          <div class="checklist">
+            <label><input type="checkbox" class="career-task"> Update your resume</label>
+            <label><input type="checkbox" class="career-task"> Improve technical skills</label>
+            <label><input type="checkbox" class="career-task"> Practice interview questions</label>
+            <label><input type="checkbox" class="career-task"> Complete a learning resource</label>
+            <label><input type="checkbox" class="career-task"> Set a career goal</label>
+          </div>
+          <div class="task-progress">
+            <div class="progress-info"><span>Tasks completed</span><strong id="taskCount">0/5</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="taskBar"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel quick-panel">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+          <button data-go="resume"><i class="fa-solid fa-file-circle-plus"></i><span>Create Resume</span></button>
+          <button data-go="interview"><i class="fa-solid fa-microphone"></i><span>Practice Interview</span></button>
+          <button data-go="learning"><i class="fa-solid fa-book-open"></i><span>Explore Learning</span></button>
+          <button data-go="progress"><i class="fa-solid fa-chart-simple"></i><span>View Progress</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="page" id="skills">
+      <div class="page-heading">
+        <span class="eyebrow">PERSONAL DEVELOPMENT</span>
+        <h1>My Skills</h1>
+        <p>Manage and improve your professional skills.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div><h3>Skills Assessment</h3><p>Update your skill levels from 0 to 100.</p></div>
+          <button class="primary-btn" id="addSkillBtn"><i class="fa-solid fa-plus"></i> Add Skill</button>
+        </div>
+        <div id="skillsList" class="skills-list"></div>
+      </div>
+      <div class="panel">
+        <h3>Why improve your skills?</h3>
+        <p class="muted">Continuous learning helps you stay competitive, become confident and prepare for better career opportunities.</p>
+      </div>
+    </section>
+
+    <!-- RESUME BUILDER -->
+    <section class="page" id="resume">
+      <div class="page-heading">
+        <span class="eyebrow">CAREER ESSENTIALS</span>
+        <h1>Resume Builder</h1>
+        <p>Create a professional resume with your information.</p>
+      </div>
+
+      <div class="resume-layout">
+        <div class="panel">
+          <h3>Personal Information</h3>
+          <form id="resumeForm">
+            <label>Full Name<input id="resumeName" placeholder="Your full name" required></label>
+            <label>Job Title<input id="resumeJob" placeholder="Frontend Developer"></label>
+            <label>Email<input id="resumeEmail" type="email" placeholder="you@example.com"></label>
+            <label>Phone<input id="resumePhone" placeholder="Your phone number"></label>
+            <label>Location<input id="resumeLocation" placeholder="City, State"></label>
+            <label>Professional Summary<textarea id="resumeSummary" rows="4" placeholder="Write a short professional summary"></textarea></label>
+            <label>Skills<input id="resumeSkills" placeholder="HTML, CSS, JavaScript, React"></label>
+            <label>Education<textarea id="resumeEducation" rows="3" placeholder="Degree, College, Year"></textarea></label>
+            <label>Projects<textarea id="resumeProjects" rows="3" placeholder="Project name and description"></textarea></label>
+            <label>Experience<textarea id="resumeExperience" rows="3" placeholder="Internship or work experience"></textarea></label>
+            <button class="primary-btn" type="submit"><i class="fa-solid fa-eye"></i> Generate Resume</button>
+          </form>
+        </div>
+        <div class="panel resume-preview-panel">
+          <div class="panel-heading">
+            <h3>Live Resume Preview</h3>
+            <button class="primary-btn" id="downloadResume"><i class="fa-solid fa-download"></i> Print / PDF</button>
+          </div>
+          <div id="resumePreview" class="resume-paper">
+            <h2>Your Name</h2>
+            <h4>Professional Title</h4>
+            <p>Fill the form to create your resume preview.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERVIEW PREPARATION -->
+    <section class="page" id="interview">
+      <div class="page-heading">
+        <span class="eyebrow">BE INTERVIEW READY</span>
+        <h1>Interview Preparation</h1>
+        <p>Practice common questions and improve your confidence.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-heading">
+          <h3>Practice Questions</h3>
+          <span class="tag">Beginner Friendly</span>
+        </div>
+        <div id="interviewQuestions"></div>
+      </div>
+    </section>
+
+    <!-- LEARNING HUB -->
+    <section class="page" id="learning">
+      <div class="page-heading">
+        <span class="eyebrow">NEVER STOP LEARNING</span>
+        <h1>Learning Hub</h1>
+        <p>Explore useful topics to grow your career.</p>
+      </div>
+      <div class="learning-grid" id="learningGrid"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="page" id="progress">
+      <div class="page-heading">
+        <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+        <h1>My Progress</h1>
+        <p>See how far you have come on your career journey.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><p>Skill Average</p><h2 id="progressSkill">0%</h2><small>Current skill level</small></div>
+        <div class="stat-card"><p>Tasks Completed</p><h2 id="progressTasks">0/5</h2><small>Career checklist</small></div>
+        <div class="stat-card"><p>Learning Completed</p><h2 id="progressLearning">0</h2><small>Learning resources</small></div>
+        <div class="stat-card"><p>Career Score</p><h2 id="progressScore">0%</h2><small>Overall progress</small></div>
+      </div>
+      <div class="panel">
+        <h3>Skill Development</h3>
+        <div id="progressSkills"></div>
+      </div>
+      <div class="panel">
+        <h3>Career Growth Tips</h3>
+        <ul class="tips-list">
+          <li>Practice coding and problem-solving regularly.</li>
+          <li>Build real-world projects for your portfolio.</li>
+          <li>Improve communication and presentation skills.</li>
+          <li>Keep your resume and LinkedIn profile updated.</li>
+          <li>Learn something new every week.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="profile">
+      <div class="page-heading">
+        <span class="eyebrow">YOUR PERSONAL SPACE</span>
+        <h1>My Profile</h1>
+        <p>Manage your personal and career details.</p>
+      </div>
+      <div class="panel profile-panel">
+        <div class="profile-avatar">U</div>
+        <h2 id="profileHeading">Your Profile</h2>
+        <p class="muted">Professional Member</p>
+        <form id="profileForm">
+          <label>Full Name<input id="profileName" placeholder="Enter your name" required></label>
+          <label>Email Address<input id="profileEmail" type="email" placeholder="Enter your email"></label>
+          <label>Career Goal<input id="profileGoal" placeholder="e.g. Full Stack Developer"></label>
+          <label>About Me<textarea id="profileAbout" rows="4" placeholder="Tell us about yourself"></textarea></label>
+          <button class="primary-btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 The Professional Standard. Build Skills. Build Confidence. Build Your Future.</p>
+    </footer>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
